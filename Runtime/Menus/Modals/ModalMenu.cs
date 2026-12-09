@@ -85,7 +85,7 @@ namespace ActionCode.UISystem
         public static void ShowQuitLevelDialogue(Action onConfirm) => ShowDialogue(
             message: new LocalizedString("Modals", "are_you_sure_level", "Are you sure?\nAll unsaved progress will be lost."),
             title: new LocalizedString("Modals", "quit_title_level", "Quitting the Level"),
-            onConfirm
+            onConfirm: () => ExecuteAfterCloseAnimation(onConfirm)
         );
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace ActionCode.UISystem
         public static void ShowQuitGameDialogue() => ShowDialogue(
             message: new LocalizedString("Modals", "are_you_sure", "Are you sure?"),
             title: new LocalizedString("Modals", "quit_title", "Quitting the game"),
-            onConfirm: QuitGameAfterCloseAnimation
+            onConfirm: QuitGameAfterCloseAnimations
         );
 
         public static async Awaitable CloseAsync()
@@ -122,9 +122,16 @@ namespace ActionCode.UISystem
             }
         }
 
-        public static async void QuitGameAfterCloseAnimation()
+        public static async void ExecuteAfterCloseAnimation(Action action)
         {
-            //IsQuitting = true;
+            Time.timeScale = 1f;
+            await CloseAsync();
+            action?.Invoke();
+        }
+
+        public static async void QuitGameAfterCloseAnimations()
+        {
+            Time.timeScale = 1f;
             await CloseAsync();
             await GlobalScreenFadeOutAnimation.TryFadeOutAsync();
             QuitGame();
