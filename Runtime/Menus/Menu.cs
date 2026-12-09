@@ -373,9 +373,7 @@ namespace ActionCode.UISystem
         private async void TryOpenFirstScreen()
         {
             if (firstScreen == null) return;
-
-            // Await one frame to let the First Screen components initialize
-            await Awaitable.NextFrameAsync();
+            firstScreen.gameObject.SetActive(false);
             await OpenFirstScreenAsync();
         }
 
