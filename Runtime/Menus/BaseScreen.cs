@@ -33,7 +33,12 @@ namespace ActionCode.UISystem
             fades.Initialize();
         }
 
-        protected virtual void OnEnable() => SubscribeEvents();
+        protected virtual void OnEnable()
+        {
+            InitializeValues();
+            SubscribeEvents();
+        }
+
         protected virtual void OnDisable() => UnsubscribeEvents();
 
         public bool IsOpened() => gameObject.activeSelf;
@@ -95,6 +100,7 @@ namespace ActionCode.UISystem
         /// <returns>An asynchronous operation.</returns>
         public virtual async Awaitable LoadAsync() => await Awaitable.NextFrameAsync();
 
+        protected virtual void InitializeValues() { }
         protected virtual void SubscribeEvents() { }
         protected virtual void UnsubscribeEvents() { }
     }
