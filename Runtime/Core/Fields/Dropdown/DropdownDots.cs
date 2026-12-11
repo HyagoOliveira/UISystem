@@ -13,10 +13,15 @@ namespace ActionCode.UISystem
     {
         [SerializeField] private GameObject dotsPrefab;
 
-        private Image[] dots;
+        [Header("COLORS")]
+        [SerializeField, Tooltip("The color transition data for the dots.")]
+        private ColorTransitionData colors;
+        [SerializeField, Tooltip("The color of the selected dot. Only used when ColorTransitionData is not assigned.")]
+        private Color selectedColor = Color.white;
+        [SerializeField, Tooltip("The color of the normal dot. Only used when ColorTransitionData is not assigned.")]
+        private Color normalColor = Color.gray;
 
-        private static readonly Color selectedColor = Color.white;
-        private static readonly Color unselectedColor = Color.gray;
+        private Image[] dots;
 
         public void Destroy()
         {
@@ -35,17 +40,17 @@ namespace ActionCode.UISystem
                 instance.name = $"{dotsPrefab.name}_{i:D2}";
 
                 dots[i] = instance.GetComponent<Image>();
-                dots[i].color = unselectedColor;
+                dots[i].color = normalColor;
             }
         }
 
         public void Select(int index)
         {
             UnselectDots();
-            dots[index].color = selectedColor;
+            dots[index].color = GetSelectedColor();
         }
 
-        private void UnselectDots() => UpdateDotsColor(unselectedColor);
+        private void UnselectDots() => UpdateDotsColor(GetNormalColor());
 
         private void UpdateDotsColor(Color color)
         {
@@ -54,5 +59,8 @@ namespace ActionCode.UISystem
                 dot.color = color;
             }
         }
+
+        private Color GetSelectedColor() => colors ? colors.Selected : selectedColor;
+        private Color GetNormalColor() => colors ? colors.Normal : normalColor;
     }
 }
