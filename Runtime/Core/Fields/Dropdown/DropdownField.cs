@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using UnityLocalizedString = UnityEngine.Localization.LocalizedString;
 
 namespace ActionCode.UISystem
@@ -16,7 +16,6 @@ namespace ActionCode.UISystem
     /// Available values are displayed in a horizontal carousel using small dots.
     /// </remarks>
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(ColorTransition))]
     public sealed class DropdownField : AbstractField<string>, IClickable
     {
         [Space]
@@ -66,7 +65,7 @@ namespace ActionCode.UISystem
 
         public void Move(int direction)
         {
-            if (values.Length == 0) return;
+            if (values == null || values.Length == 0) return;
 
             CurrentIndex = (CurrentIndex + direction + values.Length) % values.Length;
             UpdateValue();
@@ -76,14 +75,14 @@ namespace ActionCode.UISystem
 
         private void SubscribeEvents()
         {
-            leftButton.onClick.AddListener(HandleLeftButtonClicked);
-            rightButton.onClick.AddListener(HandleRightButtonClicked);
+            if (leftButton) leftButton.onClick.AddListener(HandleLeftButtonClicked);
+            if (rightButton) rightButton.onClick.AddListener(HandleRightButtonClicked);
         }
 
         private void UnsubscribeEvents()
         {
-            leftButton.onClick.RemoveListener(HandleLeftButtonClicked);
-            rightButton.onClick.RemoveListener(HandleRightButtonClicked);
+            if (leftButton) leftButton.onClick.RemoveListener(HandleLeftButtonClicked);
+            if (rightButton) rightButton.onClick.RemoveListener(HandleRightButtonClicked);
         }
 
         private void HandleLeftButtonClicked() => MoveLeft();
