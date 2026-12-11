@@ -1,8 +1,8 @@
-using TMPro;
 using System;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace ActionCode.UISystem
 {
@@ -19,18 +19,6 @@ namespace ActionCode.UISystem
         /// Event fired when the Input Field submits its data.
         /// </summary>
         public event Action<string> OnSubmitted;
-
-        protected override void OnEnable()
-        {
-            base.OnEnable();
-            if (IsRunning()) SubscribeEvents();
-        }
-
-        protected override void OnDisable()
-        {
-            base.OnDisable();
-            if (IsRunning()) UnsubscribeEvents();
-        }
 
         public override void SetValueWithoutNotify(string value)
         {
@@ -59,13 +47,13 @@ namespace ActionCode.UISystem
             if (IsAvailable()) input.OnDeselect(eventData);
         }
 
-        private void SubscribeEvents()
+        protected override void SubscribeEvents()
         {
             input.onSubmit.AddListener(HandleInputSubmit);
             input.onValueChanged.AddListener(HandleInputValueChanged);
         }
 
-        private void UnsubscribeEvents()
+        protected override void UnsubscribeEvents()
         {
             input.onSubmit.RemoveListener(HandleInputSubmit);
             input.onValueChanged.RemoveListener(HandleInputValueChanged);

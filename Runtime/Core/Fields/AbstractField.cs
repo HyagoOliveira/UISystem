@@ -52,6 +52,24 @@ namespace ActionCode.UISystem
 
         private T value;
 
+        protected override void Awake()
+        {
+            base.Awake();
+            if (IsRunning()) FindComponents();
+        }
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            if (IsRunning()) SubscribeEvents();
+        }
+
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            if (IsRunning()) UnsubscribeEvents();
+        }
+
         /// <summary>
         /// Sets the Value without invoking the <see cref="OnValueChanged"/> event.
         /// </summary>
@@ -60,5 +78,8 @@ namespace ActionCode.UISystem
 
         protected virtual void ChangeValue(T value) => OnValueChanged?.Invoke(value);
         protected virtual void DenyReadOnlyValueChange() => OnReadOnlyValueChangeDenied?.Invoke();
+        protected virtual void FindComponents() { }
+        protected virtual void SubscribeEvents() { }
+        protected virtual void UnsubscribeEvents() { }
     }
 }

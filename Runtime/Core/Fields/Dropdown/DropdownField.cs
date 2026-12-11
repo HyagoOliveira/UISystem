@@ -41,24 +41,6 @@ namespace ActionCode.UISystem
         private string[] values;
         private AudioHandler audioHandler;
 
-        protected override void Awake()
-        {
-            base.Awake();
-            if (IsRunning()) FindComponents();
-        }
-
-        protected override void OnEnable()
-        {
-            base.OnEnable();
-            if (IsRunning()) SubscribeEvents();
-        }
-
-        protected override void OnDisable()
-        {
-            base.OnDisable();
-            if (IsRunning()) UnsubscribeEvents();
-        }
-
         #region MOVE
         public void MoveLeft() => Move(-1);
         public void MoveRight() => Move(1);
@@ -73,13 +55,13 @@ namespace ActionCode.UISystem
             if (audioHandler) audioHandler.PlayTabSelection();
         }
 
-        private void SubscribeEvents()
+        protected override void SubscribeEvents()
         {
             if (leftButton) leftButton.onClick.AddListener(HandleLeftButtonClicked);
             if (rightButton) rightButton.onClick.AddListener(HandleRightButtonClicked);
         }
 
-        private void UnsubscribeEvents()
+        protected override void UnsubscribeEvents()
         {
             if (leftButton) leftButton.onClick.RemoveListener(HandleLeftButtonClicked);
             if (rightButton) rightButton.onClick.RemoveListener(HandleRightButtonClicked);
@@ -231,7 +213,7 @@ namespace ActionCode.UISystem
             dots = GetComponentInChildren<DropdownDots>();
         }
 
-        private void FindComponents()
+        protected override void FindComponents()
         {
             if (HasEnumSource()) SetEnumSource(enumTypeName);
             audioHandler = GetComponentInParent<AudioHandler>();

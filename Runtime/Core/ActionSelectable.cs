@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace ActionCode.UISystem
 {
@@ -105,6 +105,7 @@ namespace ActionCode.UISystem
         protected virtual void ResetFields()
         {
             transition = Transition.None;
+            navigation = new Navigation { mode = Navigation.Mode.Vertical };
             Label = GetComponentInChildren<Label>();
             targetGraphic = GetComponentInChildren<Graphic>();
             Transitions = GetComponentsInChildren<AbstractTransition>();

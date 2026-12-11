@@ -25,15 +25,6 @@ namespace ActionCode.UISystem
 
         private AudioHandler audioHandler;
 
-        protected override void Awake()
-        {
-            base.Awake();
-            if (IsRunning())
-            {
-                audioHandler = GetComponentInParent<AudioHandler>();
-                SetValueWithoutNotify(initialValue);
-            }
-        }
 
         /// <summary>
         /// Toggles the value.
@@ -91,6 +82,12 @@ namespace ActionCode.UISystem
             OnClicked?.Invoke();
         }
         #endregion
+
+        protected override void FindComponents()
+        {
+            audioHandler = GetComponentInParent<AudioHandler>();
+            SetValueWithoutNotify(initialValue);
+        }
 
         private void TryPlaySubmition()
         {
