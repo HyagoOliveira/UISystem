@@ -54,7 +54,9 @@ namespace ActionCode.UISystem
 
             if (audioHandler) audioHandler.PlayTabSelection();
         }
+        #endregion
 
+        #region EVENTS
         protected override void SubscribeEvents()
         {
             if (leftButton) leftButton.onClick.AddListener(HandleLeftButtonClicked);
