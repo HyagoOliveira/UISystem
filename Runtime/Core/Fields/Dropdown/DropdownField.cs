@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -161,9 +162,10 @@ namespace ActionCode.UISystem
         private bool TryGetEnumType(string typeName, out Type type)
         {
             type = Type.GetType(typeName) ??
-                AppDomain.CurrentDomain.GetAssemblies()
-                    .Select(a => a.GetType(typeName))
-                    .FirstOrDefault(t => t != null);
+                UnityEngine.Assemblies.CurrentAssemblies.
+                    GetLoadedAssemblies().
+                    Select(a => a.GetType(typeName)).
+                    FirstOrDefault(t => t != null);
             return type?.IsEnum == true;
         }
         #endregion
@@ -173,7 +175,8 @@ namespace ActionCode.UISystem
         public void OnPointerClick(PointerEventData evt)
         {
             var isLeftClick = evt.button == PointerEventData.InputButton.Left;
-            if (isLeftClick) Press();
+            var isValid = isLeftClick && !IsHoveringAnyClickHandler(evt.hovered);
+            if (isValid) Press();
         }
 
         // Triggered when Gamepad/Keyboard submits or Mouse clicks on it
@@ -204,6 +207,16 @@ namespace ActionCode.UISystem
             if (enumType == null) return;
             var hasEnum = Enum.TryParse(enumType, Value, out var result);
             if (hasEnum) OnEnumValueSubmitted?.Invoke((Enum)result);
+        }
+
+        private bool IsHoveringAnyClickHandler(List<GameObject> hovered)
+        {
+            foreach (var item in hovered)
+            {
+                var isHovering = item == leftClick.gameObject || item == rightClick.gameObject;
+                if (isHovering) return true;
+            }
+            return false;
         }
         #endregion
 
