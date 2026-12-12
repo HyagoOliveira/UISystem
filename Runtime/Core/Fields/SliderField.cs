@@ -15,6 +15,10 @@ namespace ActionCode.UISystem
         [SerializeField, Tooltip("The step value for the slider horizontal movement."), Min(0f)]
         private float step = 10f;
 
+        [Header("CLICKS")]
+        [SerializeField] private ClickHandler leftClick;
+        [SerializeField] private ClickHandler rightClick;
+
         [Header("DISPLAY")]
         [SerializeField] private TMP_Text displayer;
         [SerializeField] private string displayerFormater = "{0}%";
@@ -71,8 +75,22 @@ namespace ActionCode.UISystem
         #endregion
 
         #region EVENTS
-        protected override void SubscribeEvents() => slider.onValueChanged.AddListener(HandleSliderValueChanged);
-        protected override void UnsubscribeEvents() => slider.onValueChanged.RemoveListener(HandleSliderValueChanged);
+        protected override void SubscribeEvents()
+        {
+            leftClick.OnClicked += HandleLeftButtonClicked;
+            rightClick.OnClicked += HandleRightButtonClicked;
+            slider.onValueChanged.AddListener(HandleSliderValueChanged);
+        }
+
+        protected override void UnsubscribeEvents()
+        {
+            leftClick.OnClicked -= HandleLeftButtonClicked;
+            rightClick.OnClicked -= HandleRightButtonClicked;
+            slider.onValueChanged.RemoveListener(HandleSliderValueChanged);
+        }
+
+        private void HandleLeftButtonClicked() => MoveLeft();
+        private void HandleRightButtonClicked() => MoveRight();
         private void HandleSliderValueChanged(float value) => Value = value;
         #endregion
 

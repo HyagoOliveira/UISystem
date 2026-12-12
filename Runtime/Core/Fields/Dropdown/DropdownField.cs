@@ -2,7 +2,6 @@ using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 using UnityLocalizedString = UnityEngine.Localization.LocalizedString;
 
 namespace ActionCode.UISystem
@@ -24,9 +23,9 @@ namespace ActionCode.UISystem
         [SerializeField] private Label displayValue;
         [SerializeField] private DropdownDots dots;
 
-        [Header("BUTTONS")]
-        [SerializeField] private Button leftButton;
-        [SerializeField] private Button rightButton;
+        [Header("CLICKS")]
+        [SerializeField] private ClickHandler leftClick;
+        [SerializeField] private ClickHandler rightClick;
 
         [Header("LOCALIZATION")]
         [SerializeField, Tooltip("[Optional] The Localization Keys where the Dropdown values are stored.")]
@@ -59,14 +58,14 @@ namespace ActionCode.UISystem
         #region EVENTS
         protected override void SubscribeEvents()
         {
-            if (leftButton) leftButton.onClick.AddListener(HandleLeftButtonClicked);
-            if (rightButton) rightButton.onClick.AddListener(HandleRightButtonClicked);
+            leftClick.OnClicked += HandleLeftButtonClicked;
+            rightClick.OnClicked += HandleRightButtonClicked;
         }
 
         protected override void UnsubscribeEvents()
         {
-            if (leftButton) leftButton.onClick.RemoveListener(HandleLeftButtonClicked);
-            if (rightButton) rightButton.onClick.RemoveListener(HandleRightButtonClicked);
+            leftClick.OnClicked -= HandleLeftButtonClicked;
+            rightClick.OnClicked -= HandleRightButtonClicked;
         }
 
         private void HandleLeftButtonClicked() => MoveLeft();
