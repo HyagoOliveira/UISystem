@@ -7,7 +7,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 
 ### Added
-- SliderField component
 - IsReadOnly property for Fields
 - OnReadOnlyValueChangeDenied event for Fields
 - GameVersionDisplayer component
@@ -15,6 +14,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Localization scripts
 - AbstractActionDataButton component
 - ActionSlotButton component
+- SliderField component
+- ClickHandler component
 
 ### Changed
 - DropdownDots accepts custom colors
